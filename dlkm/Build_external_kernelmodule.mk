@@ -182,6 +182,7 @@ $(MODULE_KP_COMBINED_TARGET): unsafe_hdrs    := $(LOCAL_MODULE_DDK_ALLOW_UNSAFE_
 $(MODULE_KP_COMBINED_TARGET): inter_dir      := $(call intermediates-dir-for,DLKM,$(LOCAL_MODULE))
 $(MODULE_KP_COMBINED_TARGET): ko_dirs        := $(LOCAL_MODULE_KO_DIRS)
 $(MODULE_KP_COMBINED_TARGET): platform       := $(TARGET_BOARD_PLATFORM)
+$(MODULE_KP_COMBINED_TARGET): kernel_ddk_target := $(TARGET_KERNEL_DDK_TARGET)
 $(MODULE_KP_COMBINED_TARGET): subtarget_re   := $(LOCAL_MODULE_DDK_SUBTARGET_REGEX)
 $(MODULE_KP_COMBINED_TARGET): extra_args     := $(LOCAL_MODULE_DDK_EXTRA_ARGS)
 $(MODULE_KP_COMBINED_TARGET): $(MODULE_KP_COMMON_TARGET) $(sort $(foreach m,$(KBUILD_REQUIRED_KOS),$(call intermediates-dir-for,DLKM,$m)/Module.symvers))
@@ -195,6 +196,7 @@ $(MODULE_KP_COMBINED_TARGET): $(MODULE_KP_COMMON_TARGET) $(sort $(foreach m,$(KB
 	    INTERMEDIATE_DIR=$${ANDROID_BUILD_TOP}/$(inter_dir) \
 	    KO_DIRS="$(ko_dirs)" \
 	    TARGET_BOARD_PLATFORM=$(platform) \
+	    TARGET_KERNEL_DDK_TARGET=$(kernel_ddk_target) \
 	    SUBTARGET_REGEX=$(subtarget_re) \
 	    EXTRA_DDK_ARGS="$(extra_args)" \
 	    $(if $(kbuild_symvers),KBUILD_EXTRA_SYMBOLS="$(addprefix $${ANDROID_BUILD_TOP}/,$(kbuild_symvers))") \

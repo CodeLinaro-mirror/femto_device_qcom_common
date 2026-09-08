@@ -37,6 +37,10 @@ subsystem dma_heap
     devname uevent_devpath
     dirname /dev/dma_heap
 
+subsystem named_dmabuf
+    devname uevent_devname
+    dirname /dev
+
 subsystem mem_buf_vm
     devname uevent_devpath
     dirname /dev/mem_buf_vm
@@ -55,6 +59,7 @@ subsystem mem_buf_vm
 /dev/ion                  0664   system     system
 /dev/membuf               0664   system     system
 /dev/mem_buf_vm/*         0444   system     system
+/dev/named_dmabuf_*/*     0660   system     system
 /dev/dma_heap/qcom,*      0664   system     system
 /dev/rtc0                 0660   system     system
 /dev/smd0                 0660   system     system
